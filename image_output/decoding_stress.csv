@@ -1,0 +1,101 @@
+tilt_deg,blur_px,noise_gray,exposure,expected_count,correct_count,wrong_id_count,failure_reason
+0,0.8,1.5,0,6,6,0,
+0,0.8,1.5,1,6,6,0,
+0,0.8,1.5,2,6,6,0,
+0,0.8,1.5,3,6,6,0,
+0,0.8,1.5,4,6,6,0,
+0,0.8,1.5,5,6,6,0,
+0,0.8,1.5,6,6,6,0,
+0,0.8,1.5,7,6,6,0,
+0,0.8,1.5,8,6,6,0,
+0,0.8,1.5,9,6,6,0,
+0,1.5,4.0,0,6,6,0,
+0,1.5,4.0,1,6,6,0,
+0,1.5,4.0,2,6,6,0,
+0,1.5,4.0,3,6,6,0,
+0,1.5,4.0,4,6,6,0,
+0,1.5,4.0,5,6,6,0,
+0,1.5,4.0,6,6,6,0,
+0,1.5,4.0,7,6,6,0,
+0,1.5,4.0,8,6,6,0,
+0,1.5,4.0,9,6,6,0,
+15,0.8,1.5,0,6,6,0,
+15,0.8,1.5,1,6,6,0,
+15,0.8,1.5,2,6,6,0,
+15,0.8,1.5,3,6,6,0,
+15,0.8,1.5,4,6,6,0,
+15,0.8,1.5,5,6,6,0,
+15,0.8,1.5,6,6,6,0,
+15,0.8,1.5,7,6,6,0,
+15,0.8,1.5,8,6,6,0,
+15,0.8,1.5,9,6,6,0,
+15,1.5,4.0,0,6,6,0,
+15,1.5,4.0,1,6,6,0,
+15,1.5,4.0,2,6,6,0,
+15,1.5,4.0,3,6,6,0,
+15,1.5,4.0,4,6,6,0,
+15,1.5,4.0,5,6,6,0,
+15,1.5,4.0,6,6,6,0,
+15,1.5,4.0,7,6,6,0,
+15,1.5,4.0,8,6,6,0,
+15,1.5,4.0,9,6,6,0,
+30,0.8,1.5,0,6,6,0,
+30,0.8,1.5,1,6,6,0,
+30,0.8,1.5,2,6,6,0,
+30,0.8,1.5,3,6,6,0,
+30,0.8,1.5,4,6,6,0,
+30,0.8,1.5,5,6,6,0,
+30,0.8,1.5,6,6,6,0,
+30,0.8,1.5,7,6,6,0,
+30,0.8,1.5,8,6,6,0,
+30,0.8,1.5,9,6,6,0,
+30,1.5,4.0,0,6,6,0,
+30,1.5,4.0,1,6,6,0,
+30,1.5,4.0,2,6,6,0,
+30,1.5,4.0,3,6,6,0,
+30,1.5,4.0,4,6,6,0,
+30,1.5,4.0,5,6,6,0,
+30,1.5,4.0,6,6,6,0,
+30,1.5,4.0,7,6,6,0,
+30,1.5,4.0,8,6,6,0,
+30,1.5,4.0,9,6,6,0,
+45,0.8,1.5,0,6,6,0,
+45,0.8,1.5,1,6,6,0,
+45,0.8,1.5,2,6,6,0,
+45,0.8,1.5,3,6,6,0,
+45,0.8,1.5,4,6,6,0,
+45,0.8,1.5,5,6,6,0,
+45,0.8,1.5,6,6,6,0,
+45,0.8,1.5,7,6,6,0,
+45,0.8,1.5,8,6,6,0,
+45,0.8,1.5,9,6,6,0,
+45,1.5,4.0,0,6,5,0,Candidate 23: Outer locating circle has insufficient edge contrast
+45,1.5,4.0,1,6,4,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast
+45,1.5,4.0,2,6,6,0,
+45,1.5,4.0,3,6,5,0,Candidate 29: Outer locating circle has insufficient edge contrast
+45,1.5,4.0,4,6,4,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 35: Outer locating circle has insufficient edge contrast
+45,1.5,4.0,5,6,5,0,Candidate 23: Outer locating circle has insufficient edge contrast
+45,1.5,4.0,6,6,5,0,Candidate 29: Outer locating circle has insufficient edge contrast
+45,1.5,4.0,7,6,4,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+45,1.5,4.0,8,6,5,0,Candidate 23: Outer locating circle has insufficient edge contrast
+45,1.5,4.0,9,6,5,0,Candidate 23: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,0,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,1,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,2,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,3,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,4,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,5,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,6,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,7,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,8,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,0.8,1.5,9,6,3,0,Candidate 23: Outer locating circle has insufficient edge contrast; Candidate 29: Outer locating circle has insufficient edge contrast; Candidate 36: Outer locating circle has insufficient edge contrast
+60,1.5,4.0,0,6,0,0,No unambiguous markers decoded; Candidate 0: Outer locating circle has insufficient edge contrast; Candidate 7: Outer locating circle has insufficient edge contrast; Candidate 15: Outer locating circle has insufficient edge contrast; Candidate 40: invalid ellipse shape; Candidate 41: invalid ellipse shape
+60,1.5,4.0,1,6,0,0,No unambiguous markers decoded; Candidate 0: Outer locating circle has insufficient edge contrast; Candidate 7: Outer locating circle has insufficient edge contrast; Candidate 15: Outer locating circle has insufficient edge contrast; Candidate 33: invalid ellipse shape; Candidate 42: not a complete locating circle
+60,1.5,4.0,2,6,0,0,No unambiguous markers decoded; Candidate 0: Outer locating circle has insufficient edge contrast; Candidate 8: Outer locating circle has insufficient edge contrast; Candidate 16: Outer locating circle has insufficient edge contrast; Candidate 32: invalid ellipse shape; Candidate 40: invalid ellipse shape
+60,1.5,4.0,3,6,0,0,No unambiguous markers decoded; Candidate 0: Outer locating circle has insufficient edge contrast; Candidate 7: Outer locating circle has insufficient edge contrast; Candidate 15: Outer locating circle has insufficient edge contrast; Candidate 44: not a complete locating circle; Candidate 45: invalid ellipse shape
+60,1.5,4.0,4,6,0,0,No unambiguous markers decoded; Candidate 0: Outer locating circle has insufficient edge contrast; Candidate 7: Outer locating circle has insufficient edge contrast; Candidate 15: Outer locating circle has insufficient edge contrast; Candidate 52: invalid ellipse shape; Candidate 56: invalid ellipse shape
+60,1.5,4.0,5,6,0,0,No unambiguous markers decoded; Candidate 0: Outer locating circle has insufficient edge contrast; Candidate 7: Outer locating circle has insufficient edge contrast; Candidate 15: Outer locating circle has insufficient edge contrast; Candidate 48: invalid ellipse shape; Candidate 51: invalid ellipse shape
+60,1.5,4.0,6,6,0,0,No unambiguous markers decoded; Candidate 2: invalid ellipse shape; Candidate 5: not a complete locating circle; Candidate 6: Outer locating circle has insufficient edge contrast; Candidate 14: Outer locating circle has insufficient edge contrast; Candidate 48: invalid ellipse shape; Candidate 52: invalid ellipse shape
+60,1.5,4.0,7,6,0,0,No unambiguous markers decoded; Candidate 0: Outer locating circle has insufficient edge contrast; Candidate 7: Outer locating circle has insufficient edge contrast; Candidate 15: Outer locating circle has insufficient edge contrast; Candidate 41: invalid ellipse shape; Candidate 49: invalid ellipse shape
+60,1.5,4.0,8,6,0,0,No unambiguous markers decoded; Candidate 1: invalid ellipse shape; Candidate 2: invalid ellipse shape; Candidate 6: not a complete locating circle; Candidate 7: Outer locating circle has insufficient edge contrast; Candidate 15: Outer locating circle has insufficient edge contrast; Candidate 41: invalid ellipse shape; Candidate 45: invalid ellipse shape
+60,1.5,4.0,9,6,0,0,No unambiguous markers decoded; Candidate 1: invalid ellipse shape; Candidate 2: invalid ellipse shape; Candidate 5: not a complete locating circle; Candidate 6: Outer locating circle has insufficient edge contrast; Candidate 14: Outer locating circle has insufficient edge contrast; Candidate 37: invalid ellipse shape; Candidate 43: invalid ellipse shape

@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>一维编码标尺多位置双相机测量验证</title>
+<style>body{font-family:Arial,"Microsoft YaHei";max-width:1150px;margin:30px auto;line-height:1.8}
+td,th{border:1px solid #bbb;padding:6px}table{border-collapse:collapse}img{max-width:100%}
+.note{background:#fff1cc;padding:15px}</style>
+<h1>正对＋共线编码标尺＋平面内多次移动：像素级验证</h1>
+<h2>本次结论</h2><p><b>正对、准确畸变校正条件下，单次摆放的最坏尺寸误差 P95 为 0.04923 mm，五次摆放为 0.04725 mm；五次的最大值为 0.04819 mm。</b></p>
+<p>在正对、横纵比例和图像方向已知的条件下，单排尺可以完成平面尺寸测量。
+两台相机分别拍摄同一根尺的一段，尺在每组双相机拍摄期间保持静止。
+程序由图像估计尺的移动量，并计算两台相机到公共平面的映射。</p>
+<h2>实验条件</h2><ul>
+<li>相机中心横向间距 2000 mm，工作距离 550 mm，分辨率 1280×1024；
+数学焦距设为 1600 px，正对无畸变名义视场 440×352 mm，两侧分别观察工件两端。</li>
+<li>尺物理长度 2000 mm，全部圆心共线，两端各 6 个直径 20 mm 的实验圆环；
+30 mm 点距，坐标区间 [-970,-820]、[820,970] mm。</li>
+<li>五次摆放：((0, 0, 0), (1.5, 5, 50), (-1.5, -5, -50), (0.8, -8, 25), (-0.8, 8, -25))，分别为角度(°)、X 平移(mm)、Y 平移(mm)。
+首位置定义公共坐标系，其他位置由图像联合估计，不向求解器传入移动量。</li>
+<li>标尺与工件均在 Z=0，图像含畸变、0.8 px 模糊、1.5 灰度级噪声、3倍超采样。
+圆环 ID 和圆心从像素检测；工件边缘也从像素检测。
+仅使用椭圆中心而非已知圆径约束，避免暗中利用圆周的二维信息。</li>
+<li>已知图像轴手性及横纵比例，主模型为正对条件下的二维相似变换。
+联合求两台相机各4个映射参数和后续每次尺的3个位姿参数。
+首尺位姿固定消除坐标规范自由度，检查雅可比满秩。</li>
+<li>待测件为 1900×110 mm，无标记矩形，在 Y=-55、0、55 mm 三处独立测量，
+检验上下边、对角线和轴向跨度。端点不都落在首条标尺直线上。</li>
+<li>每条件 20 次独立标定批次；每批3次工件测量。
+统计先取该批所有位置和尺寸的最大绝对误差，再跨批取 P95。</li>
+<li>倾角取 0°、0.1°、0.5°、1°、3°，两台各相向转动并重新采尺图，
+各组使用相似模型拟合，比较倾斜造成的尺寸偏差。</li>
+<li>distortion_factor=1 表示准确畸变参数，0.95 表示校正系数为真值的95%。</li></ul>
+<h2>结果统计</h2><p>各组失败次数合计为 0 次。</p>
+<table><tr><th>倾角 °</th><th>倾斜方式</th><th>尺摆放数</th><th>校正系数比例</th><th>成功/尝试</th>
+<th>平均拟合RMS mm</th><th>最坏尺寸误差P95 mm</th><th>最大 mm</th></tr><tr><td>0</td><td>opposed</td><td>1</td><td>1.0</td><td>20/20</td><td>0.00374</td><td>0.04923</td><td>0.04974</td></tr><tr><td>0</td><td>opposed</td><td>5</td><td>1.0</td><td>20/20</td><td>0.00398</td><td>0.04725</td><td>0.04819</td></tr><tr><td>0.1</td><td>opposed</td><td>1</td><td>1.0</td><td>20/20</td><td>0.00568</td><td>0.03329</td><td>0.03418</td></tr><tr><td>0.1</td><td>opposed</td><td>5</td><td>1.0</td><td>20/20</td><td>0.00721</td><td>0.03168</td><td>0.03294</td></tr><tr><td>0.5</td><td>opposed</td><td>1</td><td>1.0</td><td>20/20</td><td>0.02830</td><td>0.07001</td><td>0.07009</td></tr><tr><td>0.5</td><td>opposed</td><td>5</td><td>1.0</td><td>20/20</td><td>0.03454</td><td>0.07201</td><td>0.07220</td></tr><tr><td>1</td><td>opposed</td><td>1</td><td>1.0</td><td>20/20</td><td>0.04944</td><td>0.07027</td><td>0.07279</td></tr><tr><td>1</td><td>opposed</td><td>5</td><td>1.0</td><td>20/20</td><td>0.06904</td><td>0.06721</td><td>0.06851</td></tr><tr><td>3</td><td>opposed</td><td>1</td><td>1.0</td><td>20/20</td><td>0.15156</td><td>0.18821</td><td>0.18850</td></tr><tr><td>3</td><td>opposed</td><td>5</td><td>1.0</td><td>20/20</td><td>0.20566</td><td>0.16782</td><td>0.16950</td></tr><tr><td>0</td><td>opposed</td><td>5</td><td>0.95</td><td>20/20</td><td>0.00900</td><td>0.04695</td><td>0.04753</td></tr><tr><td>1</td><td>B_only</td><td>5</td><td>1.0</td><td>20/20</td><td>0.05562</td><td>0.03545</td><td>0.03603</td></tr><tr><td>3</td><td>B_only</td><td>5</td><td>1.0</td><td>20/20</td><td>0.16648</td><td>0.07491</td><td>0.07512</td></tr></table>
+<img src="accuracy.png"><h2>真实像素检测结果（合成图）</h2><img src="image_results.png">
+<h2>结果分析</h2><div class="note">
+<p>正对条件下，一次共线观测可确定相似映射。多位置采集增加观察范围与重复观测，
+尺线外的工件尺寸用于检查横向映射。</p>
+<p>相似模型使用已知横纵比例。opposed 表示两相机相向同角度倾斜，B_only 表示相机 B 倾斜。
+不同工件位置、方向和相机布置共同影响尺寸偏差。</p></div>
+<p><a href="statistics.csv">统计 CSV</a> · <a href="report.json">全部原始结果</a></p>
+<pre>.\.venv\Scripts\python.exe ruler_experiment.py --trials 20</pre></html>

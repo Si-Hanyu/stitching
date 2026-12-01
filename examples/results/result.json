@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "units": "mm",
+  "seed": 85720,
+  "description": "Ideal print, 1 degree camera tilt, full distortion correction",
+  "results": {
+    "dots": {
+      "feature_error_p95_px": 0.03697757301229662,
+      "points_42": {
+        "long_mm": 0.054599372188704365,
+        "width_mm": 0.06354228926487338,
+        "long_ppm": 29.835722507488725,
+        "position_range_mm": 0.05794651050428001,
+        "length_delta_error_mm": 0.04630782471576822,
+        "repeat_sigma_mm": 0.002043275137622679,
+        "center_signed_mm": 0.019020659904526838,
+        "corner_mm": 0.03505013277131035,
+        "residual_mm": 0.005401881822752719
+      }
+    },
+    "checker": {
+      "feature_error_p95_px": 0.10853819073861669,
+      "points_42": {
+        "long_mm": 0.04383573698055443,
+        "width_mm": 0.0798419957857277,
+        "long_ppm": 23.953954634182747,
+        "position_range_mm": 0.05964173882830437,
+        "length_delta_error_mm": 0.01796061000368354,
+        "repeat_sigma_mm": 0.0020428039654589365,
+        "center_signed_mm": 0.01720675182400555,
+        "corner_mm": 0.04424421154725943,
+        "residual_mm": 0.019805770941373632
+      }
+    }
+  }
+}

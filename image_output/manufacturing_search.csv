@@ -1,0 +1,2 @@
+markers_per_side,coverage_scale,diameter_mm,panel_width_mm,panel_height_mm,panel_area_mm2,overall_span_mm,status,failure_reason,search_max_error_mm,validation_max_error_mm
+6,0.25,40,260.0,210.0,54600.0,1760.0,accepted,,0.05826272754347883,0.09904836395435268

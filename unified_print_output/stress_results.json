@@ -1,0 +1,77 @@
+[
+  {
+    "pattern": "dots",
+    "condition": "occlusion",
+    "status": "DETECTION_FAILED",
+    "reason": "dots: complete 7×6 grid not detected",
+    "image": "stress/dots_occlusion.png"
+  },
+  {
+    "pattern": "dots",
+    "condition": "saturation",
+    "status": "DETECTION_FAILED",
+    "reason": "dots: complete 7×6 grid not detected",
+    "image": "stress/dots_saturation.png"
+  },
+  {
+    "pattern": "dots",
+    "condition": "wear",
+    "status": "DETECTION_FAILED",
+    "reason": "dots: complete 7×6 grid not detected",
+    "image": "stress/dots_wear.png"
+  },
+  {
+    "pattern": "dots",
+    "condition": "motion_blur",
+    "status": "DETECTED",
+    "feature_p95_px": 0.6064388144081734,
+    "feature_max_px": 0.6219721496693893,
+    "image": "stress/dots_motion_blur.png"
+  },
+  {
+    "pattern": "dots",
+    "condition": "mirror",
+    "status": "EXTRACTED_CORRESPONDENCE_ERROR",
+    "feature_p95_px": 546.8998953695724,
+    "feature_max_px": 547.4081555665982,
+    "image": "stress/dots_mirror.png"
+  },
+  {
+    "pattern": "checker",
+    "condition": "occlusion",
+    "status": "DETECTION_FAILED",
+    "reason": "checker: complete 7×6 grid not detected",
+    "image": "stress/checker_occlusion.png"
+  },
+  {
+    "pattern": "checker",
+    "condition": "saturation",
+    "status": "DETECTION_FAILED",
+    "reason": "checker: complete 7×6 grid not detected",
+    "image": "stress/checker_saturation.png"
+  },
+  {
+    "pattern": "checker",
+    "condition": "wear",
+    "status": "EXTRACTED_CORRESPONDENCE_ERROR",
+    "feature_p95_px": 3.684859314320843,
+    "feature_max_px": 3.9403008061128593,
+    "image": "stress/checker_wear.png"
+  },
+  {
+    "pattern": "checker",
+    "condition": "motion_blur",
+    "status": "DETECTED",
+    "feature_p95_px": 0.20817862449485228,
+    "feature_max_px": 0.2817159215471967,
+    "image": "stress/checker_motion_blur.png"
+  },
+  {
+    "pattern": "checker",
+    "condition": "mirror",
+    "status": "EXTRACTED_CORRESPONDENCE_ERROR",
+    "feature_p95_px": 546.9212964896752,
+    "feature_max_px": 547.4229583203886,
+    "image": "stress/checker_mirror.png"
+  }
+]

@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>多图畸变估计接入双相机测量：实物测试前仿真</title>
+<style>body{font-family:Arial,"Microsoft YaHei",sans-serif;max-width:1150px;margin:30px auto;
+line-height:1.7;padding:15px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;
+padding:5px}img{max-width:100%}.note{background:#fff3d4;padding:15px}</style>
+<h1>多图畸变标定与双相机测量：更接近实物的仿真</h1>
+<p>调用畸变标定模块的圆点阵检测和全局 LM 标定。
+源码 SHA256：<code>b40beb8d0412e83ca860c6ac07006763c43fc3ef6e91eb871903d2bf1bcf3001</code>。</p>
+<h2>本次结果重点</h2><ul><li>wide 的训练平均残差范围为 0.01016～0.01061 px；独立全视场验证 P95 范围为 0.00954～0.02486 px。</li><li>central 的训练平均残差范围为 0.00864～0.01018 px；独立全视场验证 P95 范围为 0.04208～3.43072 px。</li><li>中央采图后测量边缘位置：15/15 次触发边缘质量检查。</li></ul>
+<p>宽覆盖采图的全视场误差较小，中央采图在视场边缘的误差较大。</p>
+<h2>计算流程</h2><ul>
+<li>每台相机采 9 张 5×7 圆点阵图片，
+35 mm 点距、16 mm 圆点直径，图像分辨率 2448×2048，3 倍超采样，
+0.8 px 模糊、1.5 灰度级噪声。圆心由图像检测器提取。</li>
+<li>wide 为中心横向 ±330 mm、纵向 ±250 mm 的九宫格移动；
+central 为横向 ±70 mm、纵向 ±50 mm，点阵仅在中央采集。图内旋转为 -6°/0°/+6°，
+所有点阵保持 Z=0。</li>
+<li>每类 3 次独立畸变标定，每次固定该估计结果后测量
+5 次，分别观察批次间标定变化和批次内图像变化。</li>
+<li>oracle 为准确畸变参数的参考组。
+wide/central 使用各自实际估计结果；wide_height_1mm 为工件表面高出标定面 1 mm；
+wide_reference_scale_100ppm 为公共圆环器具点位及圆径整体计量尺度偏差 +100 ppm。
+wide_edge/central_edge 把工件沿 Y 额外平移 180 mm，使上侧边接近视场边缘。</li>
+<li>相机严格正对、无重叠；仍使用同一已知整体几何的长圆环标定器具，
+每端 6 个直径 40 mm 圆环，面板 260×210 mm；工件 2000×400 mm。</li></ul>
+<h2>标定模型</h2>
+<div class="note">外部算法优化的是公共 H、像素半径畸变、主点和每图相似变换。
+H 描述参考平面的投影关系。相机保持固定，点阵在同一平面内移动和转动。</div>
+<p>像素模型到现有图像链路采用严格单位换算：
+k1'=k1·s²、k2'=k2·s⁴、p1'=p1·s、p2'=p2·s，s=2000 为数学归一化尺度。
+校正使用算法估计的主点，公共平面映射由圆环图像拟合。</p>
+<h2>外部算法标定结果</h2><table><tr><th>批次</th><th>覆盖</th><th>相机</th>
+<th>状态</th><th>成功图</th><th>训练平均残差 px</th><th>训练最大 px</th>
+<th>独立验证 P95 px</th></tr><tr><td>0</td><td>wide</td><td>A</td><td>Success</td><td>9</td><td>0.010605994239383036</td><td>0.030349082063889563</td><td>0.024856282912198352</td></tr><tr><td>0</td><td>wide</td><td>B</td><td>Success</td><td>9</td><td>0.010224555291133083</td><td>0.025646310575114843</td><td>0.021630519426290434</td></tr><tr><td>0</td><td>central</td><td>A</td><td>Success</td><td>9</td><td>0.009723550650233724</td><td>0.025861800683330764</td><td>1.494061752687187</td></tr><tr><td>0</td><td>central</td><td>B</td><td>Success</td><td>9</td><td>0.008642837553617869</td><td>0.027007536427267245</td><td>2.013401537081781</td></tr><tr><td>1</td><td>wide</td><td>A</td><td>Success</td><td>9</td><td>0.010480239716129484</td><td>0.030124945145144976</td><td>0.024090116982585896</td></tr><tr><td>1</td><td>wide</td><td>B</td><td>Success</td><td>9</td><td>0.010370976499271132</td><td>0.027353729331595366</td><td>0.016791636592467716</td></tr><tr><td>1</td><td>central</td><td>A</td><td>Success</td><td>9</td><td>0.010175929299585747</td><td>0.02678576428551584</td><td>3.4307205040644617</td></tr><tr><td>1</td><td>central</td><td>B</td><td>Success</td><td>9</td><td>0.008717290415182153</td><td>0.025707868246824663</td><td>0.04207941797573942</td></tr><tr><td>2</td><td>wide</td><td>A</td><td>Success</td><td>9</td><td>0.010162075186750623</td><td>0.028375038585792767</td><td>0.0095392815172416</td></tr><tr><td>2</td><td>wide</td><td>B</td><td>Success</td><td>9</td><td>0.010305337558053308</td><td>0.02479923330502597</td><td>0.02021814704922748</td></tr><tr><td>2</td><td>central</td><td>A</td><td>Success</td><td>9</td><td>0.009953133193416574</td><td>0.029552460800017152</td><td>1.5558405794547432</td></tr><tr><td>2</td><td>central</td><td>B</td><td>Success</td><td>9</td><td>0.00898805322565714</td><td>0.024911193393890873</td><td>2.4458241553331623</td></tr></table>
+<p>独立验证在全视场设置检查点，以中央点对齐坐标，比较校正后位置与真值。
+表中分别列出拟合残差和独立检查点误差。</p>
+<h2>2000 mm 上下长边测量统计</h2><img src="accuracy.png" alt="不同采图和物理误差条件的精度">
+<table><tr><th>条件</th><th>尺寸</th><th>最坏单点漏检</th>
+<th>成功/尝试</th><th>偏差 mm</th><th>标准差 mm</th><th>绝对误差 P95 mm</th>
+<th>最大 mm</th></tr><tr><td>oracle</td><td>lower_length_mm</td><td>False</td><td>15/15</td><td>0.00123</td><td>0.01413</td><td>0.02895</td><td>0.03629</td></tr><tr><td>oracle</td><td>lower_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.04912</td><td>0.05040</td></tr><tr><td>oracle</td><td>upper_length_mm</td><td>False</td><td>15/15</td><td>0.00054</td><td>0.01800</td><td>0.03759</td><td>0.04277</td></tr><tr><td>oracle</td><td>upper_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.06090</td><td>0.06183</td></tr><tr><td>wide</td><td>lower_length_mm</td><td>False</td><td>15/15</td><td>0.00225</td><td>0.01372</td><td>0.02882</td><td>0.03425</td></tr><tr><td>wide</td><td>lower_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.04914</td><td>0.04975</td></tr><tr><td>wide</td><td>upper_length_mm</td><td>False</td><td>15/15</td><td>0.00117</td><td>0.01698</td><td>0.03298</td><td>0.03959</td></tr><tr><td>wide</td><td>upper_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.05833</td><td>0.06272</td></tr><tr><td>central</td><td>lower_length_mm</td><td>False</td><td>15/15</td><td>0.00056</td><td>0.01846</td><td>0.03156</td><td>0.04060</td></tr><tr><td>central</td><td>lower_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.05182</td><td>0.05293</td></tr><tr><td>central</td><td>upper_length_mm</td><td>False</td><td>15/15</td><td>-0.00059</td><td>0.02018</td><td>0.04594</td><td>0.04780</td></tr><tr><td>central</td><td>upper_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.06370</td><td>0.06440</td></tr><tr><td>wide_edge</td><td>lower_length_mm</td><td>False</td><td>15/15</td><td>0.00192</td><td>0.01434</td><td>0.02244</td><td>0.04023</td></tr><tr><td>wide_edge</td><td>lower_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.03759</td><td>0.04693</td></tr><tr><td>wide_edge</td><td>upper_length_mm</td><td>False</td><td>15/15</td><td>-0.00406</td><td>0.01477</td><td>0.02795</td><td>0.03295</td></tr><tr><td>wide_edge</td><td>upper_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.06912</td><td>0.07516</td></tr><tr><td>central_edge</td><td>lower_length_mm</td><td>False</td><td>0/15</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>central_edge</td><td>lower_length_mm</td><td>True</td><td>0/15</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>central_edge</td><td>upper_length_mm</td><td>False</td><td>0/15</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>central_edge</td><td>upper_length_mm</td><td>True</td><td>0/15</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>wide_height_1mm</td><td>lower_length_mm</td><td>False</td><td>15/15</td><td>0.27492</td><td>0.02612</td><td>0.30380</td><td>0.33779</td></tr><tr><td>wide_height_1mm</td><td>lower_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.33777</td><td>0.36021</td></tr><tr><td>wide_height_1mm</td><td>upper_length_mm</td><td>False</td><td>15/15</td><td>0.27113</td><td>0.02512</td><td>0.30191</td><td>0.30512</td></tr><tr><td>wide_height_1mm</td><td>upper_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.32266</td><td>0.32405</td></tr><tr><td>wide_reference_scale_100ppm</td><td>lower_length_mm</td><td>False</td><td>15/15</td><td>0.20225</td><td>0.01372</td><td>0.22210</td><td>0.22649</td></tr><tr><td>wide_reference_scale_100ppm</td><td>lower_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.24914</td><td>0.24975</td></tr><tr><td>wide_reference_scale_100ppm</td><td>upper_length_mm</td><td>False</td><td>15/15</td><td>0.20117</td><td>0.01698</td><td>0.22987</td><td>0.23015</td></tr><tr><td>wide_reference_scale_100ppm</td><td>upper_length_mm</td><td>True</td><td>15/15</td><td>—</td><td>—</td><td>0.25469</td><td>0.26272</td></tr></table>
+<p>单点漏检统计先取每次试验 12 种 ID 删除的最大误差，再跨试验汇总。</p>
+<h3>失败摘要</h3><ul><li>central_edge：15 次；Workpiece edge is not sufficiently straight</li></ul>
+<img src="coverage_A_central.png" alt="独立验证畸变残差"><img src="coverage_A_wide.png" alt="独立验证畸变残差"><img src="coverage_B_central.png" alt="独立验证畸变残差"><img src="coverage_B_wide.png" alt="独立验证畸变残差"><h3>oracle / decoded_A.png</h3><img src="oracle/decoded_A.png"><h3>oracle / edges_B.png</h3><img src="oracle/edges_B.png"><h3>oracle / undistorted_workpiece_A.png</h3><img src="oracle/undistorted_workpiece_A.png"><h3>wide / decoded_A.png</h3><img src="wide/decoded_A.png"><h3>wide / edges_B.png</h3><img src="wide/edges_B.png"><h3>wide / undistorted_workpiece_A.png</h3><img src="wide/undistorted_workpiece_A.png"><h3>central / decoded_A.png</h3><img src="central/decoded_A.png"><h3>central / edges_B.png</h3><img src="central/edges_B.png"><h3>central / undistorted_workpiece_A.png</h3><img src="central/undistorted_workpiece_A.png"><h3>wide_edge / decoded_A.png</h3><img src="wide_edge/decoded_A.png"><h3>wide_edge / edges_B.png</h3><img src="wide_edge/edges_B.png"><h3>wide_edge / undistorted_workpiece_A.png</h3><img src="wide_edge/undistorted_workpiece_A.png"><h3>central_edge / decoded_A.png</h3><img src="central_edge/decoded_A.png"><h3>central_edge / undistorted_workpiece_A.png</h3><img src="central_edge/undistorted_workpiece_A.png">
+<h2>建议实物测试流程</h2><ol>
+<li>锁定焦距、对焦、光圈、曝光、照明和相机安装。先确认图像质量、点阵规则与坐标顺序。</li>
+<li>按九宫格平移覆盖中心、四边及四角，保持整个点阵完整可见。可增加平面内转角。
+板面方向和高度保持固定。</li>
+<li>在额外位置检查误差，覆盖工件端点所在图像区域。</li>
+<li>每台相机先测量局部量块或标尺，再用跨相机检具验证公共坐标。</li>
+<li>固定一次畸变估计，多次标定平面、多次测量工件；再重复整个畸变标定批次，
+分别统计批内重复性、批间变化和有符号偏差。</li>
+<li>记录测量表面高度、温度和两端安装基准。用垫片主动改变高度，
+用已知距离评价系统偏差。</li></ol>
+<p><a href="statistics.csv">全部尺寸统计</a> · <a href="report.json">原始结果与失败</a></p>
+<pre>.\.venv\Scripts\python.exe realistic_experiment.py --sessions 3 --measurements 5</pre>
+</html>
